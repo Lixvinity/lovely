@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>two of us</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Sora, system-ui, sans-serif; color: #f2efff; background: #07060c; }
+  .split { display: flex; min-height: 100vh; }
+
+  /* Each side gets its own colour. The hovered side widens. */
+  .side {
+    flex: 1; display: grid; place-items: center; padding: 32px 20px;
+    transition: flex .5s ease; position: relative; overflow: hidden;
+  }
+  .side:hover, .side:focus-within { flex: 1.35; }
+  .one {
+    --glow: #9d7bff;
+    background: radial-gradient(circle at 20% 15%, #35206e, transparent 60%),
+                radial-gradient(circle at 80% 90%, #171a4d, transparent 55%), #0a0814;
+  }
+  .two {
+    --glow: #ff6fae;
+    background: radial-gradient(circle at 80% 15%, #6a1c49, transparent 60%),
+                radial-gradient(circle at 20% 90%, #3d1233, transparent 55%), #120810;
+  }
+
+  .card {
+    width: 100%; max-width: 360px; text-align: center; padding: 36px 26px 22px;
+    background: rgba(255,255,255,.05);
+    border: 1px solid rgba(255,255,255,.12); border-radius: 24px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 0 60px -20px var(--glow);
+  }
+  /* To use a photo: background: url("you.jpg") center / cover; */
+  .avatar {
+    width: 112px; height: 112px; margin: 0 auto 18px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 42px; font-weight: 700;
+    background: linear-gradient(140deg, var(--glow), #15101f);
+    box-shadow: 0 0 0 3px #0b0812, 0 0 0 5px var(--glow), 0 0 30px var(--glow);
+  }
+  h1 { font-size: 28px; text-shadow: 0 0 18px var(--glow); }
+  .badges { display: flex; justify-content: center; gap: 8px; margin: 12px 0; }
+  .badges span {
+    font-size: 16px; padding: 4px 10px; border-radius: 999px;
+    background: rgba(0,0,0,.35); cursor: default;
+  }
+  .bio { font-weight: 300; font-size: 14px; line-height: 1.7; opacity: .85; }
+  .links { display: grid; gap: 10px; margin: 24px 0 18px; }
+  .links a {
+    color: inherit; text-decoration: none; font-size: 14px; font-weight: 600;
+    padding: 13px; border-radius: 12px;
+    border: 1px solid rgba(255,255,255,.14);
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .links a:hover, .links a:focus-visible {
+    transform: translateY(-2px); border-color: var(--glow);
+    box-shadow: 0 0 20px -4px var(--glow); outline: none;
+  }
+  .meta { font-size: 12px; opacity: .55; }
+
+  @media (max-width: 720px) {
+    .split { flex-direction: column; }
+    .side, .side:hover, .side:focus-within { flex: none; min-height: 100vh; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; }
+  .card { position: relative; }
+  img.avatar { display: block; object-fit: cover; }
+  #enter { position: fixed; inset: 0; z-index: 5; border: 0; cursor: pointer;
+    background: rgba(7,6,12,.92); color: #f2efff; font: 600 20px Sora, system-ui, sans-serif; }
+  #enter[hidden] { display: none; }
+</style>
+</head>
+<body>
+<main class="split">
+
+  <section class="side one">
+    <video class="bg" src="bg1.mp4" autoplay muted loop playsinline></video>
+    <audio src="song1.mp3" loop preload="auto"></audio>
+    <article class="card">
+      <img class="avatar" src="pfp1.png" alt="profile one picture">
+      <h1>L1XV</h1>
+      <div class="badges">
+        <span title="Creator">🎨</span><span title="Verified">✔️</span><span title="Night owl">🌙</span>
+      </div>
+      <p class="bio">Write a short bio here.<br>One or two lines is plenty.</p>
+      <nav class="links">
+        <a href="#">Instagram</a>
+        <a href="#">Discord</a>
+        <a href="#">Spotify</a>
+      </nav>
+      <p class="meta">📍 somewhere online</p>
+    </article>
+  </section>
+
+  <section class="side two">
+    <video class="bg" src="bg2.mp4" autoplay muted loop playsinline></video>
+    <audio src="song2.mp3" loop preload="auto"></audio>
+    <article class="card">
+      <img class="avatar" src="pfp2.png" alt="profile two picture">
+      <h1>Shalom</h1>
+      <div class="badges">
+        <span title="Artist">🖌️</span><span title="Music">🎧</span><span title="Favourite">💗</span>
+      </div>
+      <p class="bio">Write a short bio here.<br>One or two lines is plenty.</p>
+      <nav class="links">
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">YouTube</a>
+      </nav>
+      <p class="meta">📍 somewhere online</p>
+    </article>
+  </section>
+
+</main>
+<button id="enter" hidden>click to enter</button>
+
+<script>
+const sides = document.querySelectorAll('.side');
+const MAX = 0.6, STEP = 0.03;   // loudest volume, fade speed
+let active = null;
+
+function play(side) {
+  active = side.querySelector('audio');
+  if (enter.hidden) active.play().catch(() => {});
+}
+
+sides.forEach(side => {
+  side.addEventListener('pointerenter', () => play(side));
+  side.addEventListener('focusin', () => play(side));
+  side.addEventListener('pointerleave', () => active = null);
+});
+
+// Try to autoplay. If the browser blocks sound, show the click screen instead
+const enter = document.getElementById('enter');
+const test = document.querySelector('audio');
+test.play()
+  .then(() => { if (test !== active) test.pause(); })
+  .catch(e => { if (e.name === 'NotAllowedError') enter.hidden = false; });
+enter.addEventListener('click', () => {
+  enter.hidden = true;
+  const hovered = document.querySelector('.side:hover');
+  if (hovered) play(hovered);
+});
+
+// Fade the active song in and the other one out
+setInterval(() => {
+  document.querySelectorAll('audio').forEach(a => {
+    const target = a === active ? MAX : 0;
+    const next = a.volume + Math.sign(target - a.volume) * STEP;
+    a.volume = Math.abs(target - a.volume) <= STEP ? target : next;
+    if (a.volume === 0 && a !== active) a.pause();
+  });
+}, 50);
+document.querySelectorAll('audio').forEach(a => a.volume = 0);
+</script>
+</body>
+</html>
