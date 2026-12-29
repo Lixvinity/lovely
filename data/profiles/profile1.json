@@ -1,0 +1,37 @@
+{
+  "name": "profile one",
+  "title": "artist and night owl",
+  "bio": [
+    "Write a short bio here.",
+    "One or two lines is plenty."
+  ],
+  "location": "somewhere online",
+  "pfp": "media/profile1/pfp/pfp1.png",
+  "banner": "",
+  "colors": {
+    "accent": "#9d7bff",
+    "text": "#f2efff",
+    "gradient": ["#35206e", "#0a0814", "#171a4d"],
+    "angle": 150,
+    "card": "rgba(255, 255, 255, 0.05)"
+  },
+  "backgrounds": [
+    "media/profile1/backgrounds/bg1.mp4"
+  ],
+  "shuffleBackgrounds": false,
+  "backgroundSeconds": 8,
+  "backgroundOpacity": 0.45,
+  "songs": [
+    "media/profile1/music/song1.mp3"
+  ],
+  "shuffleSongs": false,
+  "volume": 0.6,
+  "badges": [
+    { "icon": "🎨", "label": "Creator" },
+    { "icon": "🌙", "label": "Night owl" }
+  ],
+  "links": [
+    { "title": "Instagram", "url": "https://instagram.com/" },
+    { "title": "Discord", "url": "https://discord.com/" }
+  ]
+}

@@ -1,0 +1,14 @@
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+
+# Keep the Discord bot and local secrets out of the public repo
+bot/
+**/__pycache__/
+*.pyc

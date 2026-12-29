@@ -1,0 +1,8 @@
+{
+  "title": "two of us",
+  "enterText": "click to enter",
+  "profiles": [
+    "data/profiles/profile1.json",
+    "data/profiles/profile2.json"
+  ]
+}
