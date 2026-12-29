@@ -40,14 +40,5 @@
       "label": "Night owl"
     }
   ],
-  "links": [
-    {
-      "title": "Instagram",
-      "url": "https://instagram.com/"
-    },
-    {
-      "title": "Discord",
-      "url": "https://discord.com/"
-    }
-  ]
+  "links": []
 }
