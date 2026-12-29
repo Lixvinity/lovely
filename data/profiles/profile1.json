@@ -29,7 +29,7 @@
     "media/profile1/music/song1.mp3",
     "media/profile1/music/fcb47bc1-b881-4810-9716-170f3c72d840-777d44.mp3"
   ],
-  "shuffleSongs": false,
+  "shuffleSongs": true,
   "volume": 0.6,
   "badges": [
     {
