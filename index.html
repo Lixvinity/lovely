@@ -66,14 +66,22 @@
     .side, .side:hover, .side:focus-within { flex: none; min-height: 100vh; }
   }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .45; }
+  .card { position: relative; }
+  img.avatar { display: block; object-fit: cover; }
+  #enter { position: fixed; inset: 0; z-index: 5; border: 0; cursor: pointer;
+    background: rgba(7,6,12,.92); color: #f2efff; font: 600 20px Sora, system-ui, sans-serif; }
+  #enter[hidden] { display: none; }
 </style>
 </head>
 <body>
 <main class="split">
 
   <section class="side one">
+    <video class="bg" src="bg1.mp4" autoplay muted loop playsinline></video>
+    <audio src="song1.mp3" loop preload="auto"></audio>
     <article class="card">
-      <div class="avatar">1</div>
+      <img class="avatar" src="pfp1.gif" alt="profile one picture">
       <h1>profile one</h1>
       <div class="badges">
         <span title="Creator">🎨</span><span title="Verified">✔️</span><span title="Night owl">🌙</span>
@@ -89,8 +97,10 @@
   </section>
 
   <section class="side two">
+    <video class="bg" src="bg2.mp4" autoplay muted loop playsinline></video>
+    <audio src="song2.mp3" loop preload="auto"></audio>
     <article class="card">
-      <div class="avatar">2</div>
+      <img class="avatar" src="pfp2.gif" alt="profile two picture">
       <h1>profile two</h1>
       <div class="badges">
         <span title="Artist">🖌️</span><span title="Music">🎧</span><span title="Favourite">💗</span>
@@ -106,5 +116,42 @@
   </section>
 
 </main>
+<button id="enter">click to enter</button>
+
+<script>
+const sides = document.querySelectorAll('.side');
+const MAX = 0.6, STEP = 0.03;   // loudest volume, fade speed
+let active = null;
+
+function play(side) {
+  active = side.querySelector('audio');
+  if (enter.hidden) active.play().catch(() => {});
+}
+
+sides.forEach(side => {
+  side.addEventListener('pointerenter', () => play(side));
+  side.addEventListener('focusin', () => play(side));
+  side.addEventListener('pointerleave', () => active = null);
+});
+
+// Browsers block sound until the visitor clicks once
+const enter = document.getElementById('enter');
+enter.addEventListener('click', () => {
+  enter.hidden = true;
+  const hovered = document.querySelector('.side:hover');
+  if (hovered) play(hovered);
+});
+
+// Fade the active song in and the other one out
+setInterval(() => {
+  document.querySelectorAll('audio').forEach(a => {
+    const target = a === active ? MAX : 0;
+    const next = a.volume + Math.sign(target - a.volume) * STEP;
+    a.volume = Math.abs(target - a.volume) <= STEP ? target : next;
+    if (a.volume === 0 && a !== active) a.pause();
+  });
+}, 50);
+document.querySelectorAll('audio').forEach(a => a.volume = 0);
+</script>
 </body>
 </html>
