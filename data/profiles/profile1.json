@@ -5,13 +5,17 @@
     "Write a short bio here.",
     "One or two lines is plenty."
   ],
-  "location": "somewhere online",
+  "location": "Toronto",
   "pfp": "media/profile1/pfp/pfp1.png",
   "banner": "",
   "colors": {
     "accent": "#9d7bff",
     "text": "#f2efff",
-    "gradient": ["#35206e", "#0a0814", "#171a4d"],
+    "gradient": [
+      "#35206e",
+      "#0a0814",
+      "#171a4d"
+    ],
     "angle": 150,
     "card": "rgba(255, 255, 255, 0.05)"
   },
@@ -27,11 +31,23 @@
   "shuffleSongs": false,
   "volume": 0.6,
   "badges": [
-    { "icon": "🎨", "label": "Creator" },
-    { "icon": "🌙", "label": "Night owl" }
+    {
+      "icon": "🎨",
+      "label": "Creator"
+    },
+    {
+      "icon": "🌙",
+      "label": "Night owl"
+    }
   ],
   "links": [
-    { "title": "Instagram", "url": "https://instagram.com/" },
-    { "title": "Discord", "url": "https://discord.com/" }
+    {
+      "title": "Instagram",
+      "url": "https://instagram.com/"
+    },
+    {
+      "title": "Discord",
+      "url": "https://discord.com/"
+    }
   ]
 }
