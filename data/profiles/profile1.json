@@ -40,5 +40,10 @@
       "label": "Night owl"
     }
   ],
-  "links": []
+  "links": [
+    {
+      "title": "Instagram",
+      "url": "https://www.instagram.com/jamesmarshallshow/"
+    }
+  ]
 }
