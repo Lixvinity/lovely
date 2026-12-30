@@ -29,6 +29,7 @@
   "badges": [
     { "icon": "🖌️", "label": "Artist" },
     { "icon": "🎧", "label": "Music" }
+    { "icon": "🌮", "label": "Mexican" }
   ],
   "links": [
     { "title": "Instagram", "url": "https://instagram.com/" },
