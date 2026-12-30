@@ -28,7 +28,7 @@
   "volume": 0.6,
   "badges": [
     { "icon": "🖌️", "label": "Artist" },
-    { "icon": "🎧", "label": "Music" }
+    { "icon": "🎧", "label": "Music" },
     { "icon": "🌮", "label": "Mexican" }
   ],
   "links": [
