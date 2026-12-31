@@ -354,6 +354,33 @@
     }, 50);
   }
 
+  // Animates the wavy edge between the two sides (horizontal on phones).
+  function startLiquidEdge() {
+    const phone = window.matchMedia('(max-width: 720px)');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function draw(time) {
+      const side = container.querySelector('.side + .side');
+      if (side) {
+        const t = still.matches ? 0 : time / 1000;
+        const points = [];
+        for (let i = 0; i <= 60; i++) {
+          const p = i / 60;
+          const wave = (40
+            + 8 * Math.sin(p * 9 + t * 0.8)
+            + 3 * Math.sin(p * 17 - t * 1.1)).toFixed(1);
+          const along = (p * 100).toFixed(2);
+          points.push(phone.matches ? `${along}% ${wave}px` : `${wave}px ${along}%`);
+        }
+        const end = phone.matches ? '100% 100%, 0 100%' : '100% 100%, 100% 0';
+        side.style.clipPath = `polygon(${points.join(',')}, ${end})`;
+      }
+      requestAnimationFrame(draw);
+    }
+
+    requestAnimationFrame(draw);
+  }
+
   enterButton.addEventListener('click', () => {
     enterButton.hidden = true;
     const hovered = players.find(
@@ -405,5 +432,6 @@
     probeAutoplay();
   }
 
+  startLiquidEdge();
   init();
 })();
