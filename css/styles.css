@@ -51,6 +51,17 @@ body {
   padding-left: 60px;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+.bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
 .bg {
   position: absolute;
   inset: 0;
@@ -78,14 +89,17 @@ body {
   box-shadow: 0 0 60px -20px var(--glow, var(--glow-default));
 }
 
-.banner {
+.banner-slot {
   position: relative;
   z-index: 0;
+  margin: -36px -26px -56px;
+}
+
+.banner {
   display: block;
-  width: calc(100% + 52px);
+  width: 100%;
   height: 120px;
   object-fit: cover;
-  margin: -36px -26px -56px;
   border-radius: 23px 23px 0 0;
 }
 
@@ -144,6 +158,10 @@ h1 {
   font-size: 14px;
   line-height: 1.7;
   opacity: 0.85;
+}
+
+.bio-line {
+  display: block;
 }
 
 .links {

@@ -11,7 +11,78 @@
   <script src="js/app.js" defer></script>
 </head>
 <body>
+  <!-- Rendered profile cards go here -->
   <main class="split" id="profiles" aria-live="polite"></main>
+
+  <!-- Full-screen overlay shown only if the browser blocks audio autoplay -->
   <button id="enter" type="button" hidden>click to enter</button>
+
+  <!--
+    ==========================================================================
+    EDIT YOUR PROFILE LAYOUT HERE — no JavaScript needed!
+    - Move elements up/down to reorder them.
+    - Add your own HTML, wrappers, classes, or icons anywhere inside .card.
+    - Keep the data-slot="..." attributes on parts filled from JSON.
+    - Delete any data-slot element if you don't want that part shown.
+    - Style everything in css/styles.css.
+    ==========================================================================
+  -->
+  <template id="profile-template">
+    <section class="side">
+      <div class="bg-layer" data-slot="background"></div>
+
+      <article class="card">
+        <div class="banner-slot" data-slot="banner" hidden></div>
+
+        <img class="avatar" data-slot="avatar-img" alt="" hidden>
+        <div class="avatar" data-slot="avatar-fallback" hidden></div>
+
+        <h1 data-slot="name" hidden></h1>
+        <p class="title" data-slot="title" hidden></p>
+        <div class="badges" data-slot="badges" hidden></div>
+        <p class="bio" data-slot="bio" hidden></p>
+        <nav class="links" data-slot="links" hidden></nav>
+        <p class="meta" data-slot="location" hidden></p>
+      </article>
+    </section>
+  </template>
+
+  <!-- Single badge item -->
+  <template id="badge-template">
+    <span data-slot="badge-icon"></span>
+  </template>
+
+  <!-- Single bio line -->
+  <template id="bio-line-template">
+    <span class="bio-line" data-slot="bio-line"></span>
+  </template>
+
+  <!-- Single link button -->
+  <template id="link-template">
+    <a data-slot="link" target="_blank" rel="noopener noreferrer"></a>
+  </template>
+
+  <!-- Background media (image or video) -->
+  <template id="bg-image-template">
+    <img class="bg" alt="">
+  </template>
+
+  <template id="bg-video-template">
+    <video class="bg" muted autoplay playsinline aria-hidden="true"></video>
+  </template>
+
+  <!-- Card banner media (image or video) -->
+  <template id="banner-image-template">
+    <img class="banner" alt="">
+  </template>
+
+  <template id="banner-video-template">
+    <video class="banner" muted autoplay playsinline aria-hidden="true"></video>
+  </template>
+
+  <!-- Error message shown if a JSON file fails to load -->
+  <template id="error-template">
+    <p class="bio status-error" data-slot="message"></p>
+  </template>
 </body>
 </html>
